@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出库审批端 · 冷链台账</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="approval-page">
+  <header class="topbar">
+    <div class="brand"><span class="snow">❄</span>出库审批端</div>
+    <nav class="topnav">
+      <a href="./index.html">温区总览</a>
+      <a href="./ledger.html">台账明细</a>
+      <a href="./approval.html" class="active">出库审批端</a>
+      <a href="./legacy-repro.html">老毛病复演台</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="version-chip" id="ap-top-version">未载入台账</div>
+  </header>
+
+  <main class="approval-main">
+    <div>
+      <section class="panel">
+        <h2>📋 选定货批 · 三闸独立审查</h2>
+        <div class="picker-row">
+          <div class="field">
+            <span class="muted">货批号</span>
+            <input id="batch-input" type="text" placeholder="例如 PC-SCEN-OK-0001 或台账中任意货批号" autocomplete="off">
+          </div>
+          <div class="field" style="max-width:132px">
+            <span class="muted">台账v</span>
+            <input id="version-input" type="number" min="1" placeholder="版本" style="width:70px;border:0;outline:0;background:transparent">
+          </div>
+          <button class="btn btn-primary" id="load-btn" type="button">载入审查</button>
+        </div>
+        <div class="console-row" style="margin-bottom:6px">
+          <span class="muted">固定情景：</span>
+          <button class="btn" type="button" data-batch="PC-SCEN-Q-0001">检疫封库批</button>
+          <button class="btn" type="button" data-batch="PC-SCEN-DK-0001">车位用光批</button>
+          <button class="btn" type="button" data-batch="PC-SCEN-OK-0001">邻区富余放行批</button>
+          <button class="btn" type="button" data-batch="PC-SCEN-OK-0002">冷藏正常批</button>
+        </div>
+
+        <div id="ap-banner-slot"></div>
+
+        <dl class="kv" id="ctx-fields">
+          <dt>审查状态</dt><dd id="ctx-status" class="muted">请先载入货批</dd>
+        </dl>
+      </section>
+
+      <section class="panel" id="checks-panel" hidden>
+        <h2>🚦 审查闸门</h2>
+        <div id="checks-slot"></div>
+        <div class="issue-bar">
+          <button class="btn btn-primary" id="issue-btn" type="button" disabled>签发出库（Enter）</button>
+          <span class="issue-hint" id="issue-hint">三闸全部通过后方可签发</span>
+        </div>
+        <div id="receipt-slot"></div>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel">
+        <h2>🧾 既往生效票据 <span class="muted" style="font-size:12px;font-weight:400">（只追加 · 锁死不可篡改）</span></h2>
+        <div style="max-height:340px;overflow:auto">
+          <table class="orders-table">
+            <thead><tr><th>单据号</th><th>货批 / 版本</th><th>库区·月台</th><th>签发时间</th></tr></thead>
+            <tbody id="orders-body"><tr><td colspan="4" class="muted">加载中…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="console-msg" id="orders-msg"></div>
+      </section>
+
+      <section class="panel">
+        <h2>🛠 现场管控演练台</h2>
+        <div class="console-grid">
+          <div class="console-row">
+            <button class="btn" id="ctl-quarantine" type="button" disabled>切换当前货批检疫封存开关</button>
+            <span class="console-note" id="ctl-quarantine-state">先载入货批</span>
+          </div>
+          <div class="console-row">
+            <label>当前月台基准占用</label>
+            <input id="ctl-dock-occ" type="number" min="0" step="1" placeholder="占用数" disabled>
+            <button class="btn" id="ctl-dock-apply" type="button" disabled>设置余数</button>
+            <span class="console-note" id="ctl-dock-state"></span>
+          </div>
+          <div class="console-row">
+            <button class="btn" id="ctl-append" type="button">📦 台账换代（追加 160 条流水，版本 +1）</button>
+          </div>
+          <div class="console-row">
+            <button class="btn btn-danger" id="ctl-reset" type="button">♻ 重置演练环境（清空票据并重种子）</button>
+          </div>
+          <div class="console-msg" id="ctl-msg"></div>
+          <p class="console-note">说明：检疫开关与月台余数是审批时的实时独立闸；台账换代只推进版本，旧版本视图的签发请求会被「晚到视图拒收」。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./js/approval.js"></script>
+</body>
+</html>

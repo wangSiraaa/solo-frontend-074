@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>历史老毛病复演台 · 焦点钻表头 / 慢回包倒灌</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9A%A0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="legacy-page">
+  <header class="topbar">
+    <div class="brand"><span class="snow">⚠</span>历史老毛病复演台（旧实现回放）</div>
+    <nav class="topnav">
+      <a href="./index.html">温区总览</a>
+      <a href="./ledger.html">台账明细（修复版）</a>
+      <a href="./approval.html">出库审批端</a>
+      <a href="./legacy-repro.html" class="active">老毛病复演台</a>
+    </nav>
+  </header>
+
+  <main class="legacy-main">
+    <section class="legacy-repro-box">
+      <h2 style="margin:0 0 6px;font-size:17px">毛病一：万行全量渲染 + 方向键巡航，焦点行钻进固定表头底下</h2>
+      <p class="muted" style="margin:0 0 12px;line-height:1.7">
+        旧表格把 10,000 行一次性塞进页面；方向键移动后对行执行 <code>focus()</code> + <code>scrollIntoView({block:'start'})</code>，
+        选中行被对齐到滚动区顶端，正好压在 sticky 固定表头（深色条）背后，主管看不见当前货批。
+      </p>
+      <div class="legacy-controls">
+        <button class="btn btn-danger" id="lg-occlusion-run" type="button">▶ 复演：连按 30 次 ↓（旧逻辑）</button>
+        <button class="btn" id="lg-occlusion-reset" type="button">重置到第 0 行</button>
+        <span class="muted">也可先用鼠标点一下表格区域，再按真实 ↑/↓ 键</span>
+      </div>
+      <div class="legacy-readout" id="lg-occlusion-readout">等待复演…</div>
+      <div class="legacy-scroll" id="lg-scroll" style="margin-top:10px">
+        <table class="legacy-table" id="lg-table">
+          <thead>
+            <tr><th style="width:90px">序号</th><th style="width:220px">货批号</th><th style="width:200px">货品</th><th style="width:120px">温区</th><th style="width:120px">作业态</th></tr>
+          </thead>
+          <tbody id="lg-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="legacy-repro-box">
+      <h2 style="margin:0 0 6px;font-size:17px">毛病二：连点温区页签，先发的慢查询晚到，旧结果倒灌盖掉新结果</h2>
+      <p class="muted" style="margin:0 0 12px;line-height:1.7">
+        旧查询没有序号/Abort 守卫，响应谁后到谁渲染。脚本化制造「A 冷冻查询 450ms 慢回包、B 冷藏查询 70ms 快回包」：
+        最后停在 B 页签，画面却被 A 的旧批次覆盖；此时按回车，锁定并签发的就是 A 区的别的货批。
+      </p>
+      <div class="legacy-controls">
+        <button class="btn btn-danger" id="lg-race-run" type="button">▶ 复演：狂点 A 冷冻 → B 冷藏（乱序回包）</button>
+        <button class="btn" id="lg-race-a" type="button">仅发 A（慢 450ms）</button>
+        <button class="btn" id="lg-race-b" type="button">仅发 B（快 70ms）</button>
+        <button class="btn" id="lg-race-lock" type="button">模拟回车锁定当前首行</button>
+      </div>
+      <div class="legacy-readout" id="lg-race-readout">等待复演…</div>
+      <div class="legacy-filter-result" id="lg-race-result" style="margin-top:10px"></div>
+    </section>
+
+    <section class="legacy-repro-box">
+      <h2 style="margin:0 0 8px;font-size:16px">修复版对照（本系统已实现）</h2>
+      <p class="muted" style="margin:0;line-height:1.9">
+        ① <a href="./ledger.html">台账明细</a> 只挂载可见窗口约 30 行，键盘导航以固定表头真实下沿为安全边界做滚动校正，选中行零遮挡；<br>
+        ② 每次切条件经 <code>QueryGate</code> 作废在途并以单调序号守卫落地，另有版本化定额冷热池；<br>
+        ③ 回车跳转审批端时携带的货批号与版本，必然等于最后一次筛选下的当前选中行；审批端再做版本/检疫/车位三闸。
+      </p>
+    </section>
+  </main>
+
+  <script src="./js/legacy-repro.js"></script>
+</body>
+</html>

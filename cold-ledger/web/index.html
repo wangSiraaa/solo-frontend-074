@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>冷链多温区台账 · 温区总览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="home-page">
+  <header class="topbar">
+    <div class="brand"><span class="snow">❄</span>冷链多温区台账系统</div>
+    <nav class="topnav">
+      <a href="./index.html" class="active">温区总览</a>
+      <a href="./ledger.html">台账明细</a>
+      <a href="./approval.html">出库审批端</a>
+      <a href="./legacy-repro.html">老毛病复演台</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="version-chip" id="home-version">种子构造中…</div>
+  </header>
+
+  <main class="home-main">
+    <section class="home-hero">
+      <div>
+        <h1>当班主管 · 多温区万行台账总览</h1>
+        <p>冷冻 / 冷藏 / 气调三区汇总卡；点击任一温区卡片进入明细，虚拟滚动组件按需动态加载。</p>
+      </div>
+      <div class="home-meta" id="home-meta"></div>
+    </section>
+
+    <div id="summary-grid" class="cards-grid">
+      <div class="loading-card"><span class="spinner"></span>后台进程正以预设种子即时构造上万条流水…</div>
+    </div>
+
+    <section class="home-extra">
+      <div class="info-panel">
+        <h3>🚀 进入明细后的巡航能力</h3>
+        <p>· 万级行仅挂载可见窗口节点，表头与前两列双向冻结；</p>
+        <p>· ↑↓ 逐行、PgUp/PgDn 翻屏、Home/End 跳首尾、行号直达，选中行始终完整露在固定表头下方；</p>
+        <p>· 连续狂点温区/作业态：在途旧查询立即作废 + 序号守卫，最终画面与回车锁定货批只对应最后一次筛选。</p>
+        <p><a class="btn btn-primary" style="display:inline-block;margin-top:8px" href="./ledger.html">直接进入台账明细 →</a></p>
+      </div>
+      <div class="info-panel">
+        <h3>🛡 出库审批三道闸</h3>
+        <p>审批依据「选定货批号 + 台账版本」，独立审查 <b>台账版本时效</b>、<b>检疫封存开关</b>、<b>月台装车位余数</b>。</p>
+        <p>检疫锁扣紧或车位用光立即挡回；相邻敞开且余位充足的库区照常签发。生效票据只追加、不可篡改。</p>
+        <p><a class="btn" style="display:inline-block;margin-top:8px" href="./approval.html">前往出库审批端 →</a>
+           <a class="btn" style="display:inline-block;margin-top:8px;margin-left:8px" href="./legacy-repro.html">复演历史老毛病</a></p>
+      </div>
+    </section>
+
+    <footer class="home-foot">
+      本机零构建运行 · 前端为原生 ESM 源码（无编译静态资产）· 数据由预设种子在后台即时构造 · 查证脚本见 <code>tests/verify.mjs</code>
+    </footer>
+  </main>
+
+  <script type="module" src="./js/home.js"></script>
+</body>
+</html>

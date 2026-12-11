@@ -1,0 +1,19 @@
+{
+  "name": "cold-chain-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "冷链多温区万行台账极速筛查、键盘巡航与出库审批（零构建、原生 ESM、无编译静态资产）",
+  "scripts": {
+    "start": "node server/server.js",
+    "gen": "node scripts/generate-ledger.js",
+    "verify": "node tests/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "1.48.2"
+  }
+}

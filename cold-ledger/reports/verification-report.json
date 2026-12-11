@@ -1,0 +1,1032 @@
+{
+  "startedAt": "2026-12-11T03:30:18.602Z",
+  "env": {
+    "node": "v20.20.2",
+    "platform": "linux",
+    "arch": "arm64",
+    "playwright": "1.48.2",
+    "sysLibDirs": [
+      "/home/node/syslibs/root/usr/lib/aarch64-linux-gnu",
+      "/home/node/syslibs/root/lib/aarch64-linux-gnu"
+    ]
+  },
+  "budget": {
+    "coldStartBytes": 126976,
+    "heapGrowthMB": 14,
+    "p90Ms": 22,
+    "mountedRowCap": 48,
+    "occlusionTolerancePx": 0.5
+  },
+  "generator": {
+    "ok": true,
+    "seed": 20261211,
+    "version": 1,
+    "generationId": "LDG-20261211-v1",
+    "rows": 12004,
+    "baseRows": 12000,
+    "scenarioRows": 4,
+    "buildMs": 22,
+    "byZone": {
+      "chilled": 4086,
+      "ca": 3311,
+      "frozen": 4607
+    },
+    "byStatus": {
+      "done": 7178,
+      "pending": 2816,
+      "running": 1507,
+      "held": 503
+    },
+    "quarantineLocked": 152,
+    "scenarioBatches": {
+      "quarantine": "PC-SCEN-Q-0001",
+      "dockFull": "PC-SCEN-DK-0001",
+      "openAdjacent": "PC-SCEN-OK-0001",
+      "openChilled": "PC-SCEN-OK-0002"
+    }
+  },
+  "checks": [
+    {
+      "group": "后台种子进程",
+      "name": "预设种子即时构造 ≥10000 行",
+      "pass": true,
+      "detail": {
+        "rows": 12004,
+        "buildMs": 22,
+        "seed": 20261211
+      }
+    },
+    {
+      "group": "后台种子进程",
+      "name": "构造耗时为即时级别（<500ms）",
+      "pass": true,
+      "detail": {
+        "buildMs": 22
+      }
+    },
+    {
+      "group": "后台种子进程",
+      "name": "四个固定情景货批齐备",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "复演-焦点钻表头",
+      "name": "旧逻辑连按30次↓后选中行被固定表头压住≥12px（老毛病成功复演）",
+      "pass": true,
+      "detail": {
+        "index": 30,
+        "batch": "OLD2612-FZ-00031",
+        "rowTop": 67.59,
+        "rowBottom": 107.59,
+        "headerBottom": 107.59,
+        "boxTop": 66.59,
+        "occludedPx": 40,
+        "occluded": true,
+        "scrollTop": 1240,
+        "mountedRows": 10000,
+        "buildMs": 51.6
+      }
+    },
+    {
+      "group": "复演-真实按键",
+      "name": "真实 ArrowDown 巡航同样出现表头遮挡",
+      "pass": true,
+      "detail": {
+        "index": 16,
+        "batch": "OLD2612-FZ-00017",
+        "rowTop": 67.59,
+        "rowBottom": 107.59,
+        "headerBottom": 107.59,
+        "boxTop": 66.59,
+        "occludedPx": 40,
+        "occluded": true,
+        "scrollTop": 680,
+        "mountedRows": 10000,
+        "buildMs": 51.6
+      }
+    },
+    {
+      "group": "复演-慢回包倒灌",
+      "name": "A慢包晚到覆盖B新筛选，回车锁定OLD-A批次（串批成功复演）",
+      "pass": true,
+      "detail": {
+        "lockedBatch": "OLD-A-BATCH-0001",
+        "renderedFilter": "A",
+        "activeFilter": "B",
+        "crossBatch": true,
+        "reproduced": true
+      }
+    },
+    {
+      "group": "复演台",
+      "name": "复演页面无未捕获 JS 错误",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "group": "冷启传输",
+      "name": "首页应用资源（HTML+CSS+JS，不含API数据）≤ 124KB",
+      "pass": true,
+      "detail": {
+        "appTransferKiB": 27.41,
+        "limitKiB": 124,
+        "files": [
+          {
+            "file": "styles.css",
+            "transferKB": 19.4
+          },
+          {
+            "file": "home.js",
+            "transferKB": 3.05
+          },
+          {
+            "file": "api.js",
+            "transferKB": 1.62
+          }
+        ]
+      }
+    },
+    {
+      "group": "首页形态",
+      "name": "首页只呈现 3 张温区汇总卡",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "首页形态",
+      "name": "首页不存在虚拟表格节点",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "按需加载",
+      "name": "首页未预载 virtual-table 虚拟滚动组件",
+      "pass": true,
+      "detail": {
+        "requestedVirtual": []
+      }
+    },
+    {
+      "group": "首页形态",
+      "name": "三张卡分别为冷冻/冷藏/气调",
+      "pass": true,
+      "detail": [
+        "冷冻区",
+        "冷藏区",
+        "气调区"
+      ]
+    },
+    {
+      "group": "按需加载",
+      "name": "进入明细表后动态 import 虚拟滚动组件",
+      "pass": true,
+      "detail": {
+        "transferSize": 12509,
+        "encodedBodySize": 12209
+      }
+    },
+    {
+      "group": "万行台账",
+      "name": "服务端台账总量 ≥ 12000（URL 带 zone=frozen 时 debug.total 为该温区切片 4607）",
+      "pass": true,
+      "detail": {
+        "globalTotal": 12004,
+        "frozenSlice": 4607
+      }
+    },
+    {
+      "group": "虚拟挂载",
+      "name": "真实挂载数据行处于低位（≤48）",
+      "pass": true,
+      "detail": {
+        "mountedRows": 24
+      }
+    },
+    {
+      "group": "虚拟挂载",
+      "name": "首屏挂载行全部属于初始温区 frozen",
+      "pass": true,
+      "detail": [
+        "frozen"
+      ]
+    },
+    {
+      "group": "虚拟挂载",
+      "name": "整页 DOM 节点数远低于万行全量（<3000）",
+      "pass": true,
+      "detail": {
+        "domCount": 652
+      }
+    },
+    {
+      "group": "键盘巡航零遮挡",
+      "name": "57 次逐行/翻页/首尾/跳行后，焦点行全部完整位于固定表头下方与视口内",
+      "pass": true,
+      "detail": {
+        "samples": 57,
+        "violations": 0,
+        "minClearancePx": 0,
+        "violationDetail": []
+      }
+    },
+    {
+      "group": "键盘巡航几何",
+      "name": "最小安全净距 ≥ 0（无任何像素级压盖）",
+      "pass": true,
+      "detail": {
+        "minClearancePx": 0
+      }
+    },
+    {
+      "group": "行列双向冻结",
+      "name": "纵向滚动后固定表头 th 仍贴顶（|偏移|≤1px）",
+      "pass": true,
+      "detail": {
+        "headerThOffsetTop": 0,
+        "stickyColOffsets": [
+          0,
+          64
+        ],
+        "bodyStickyLeftOffset": 0,
+        "scrollLeft": 300,
+        "scrollTop": 2200
+      }
+    },
+    {
+      "group": "行列双向冻结",
+      "name": "横向滚动后前两冻结列仍贴左（偏移≈0/64px）",
+      "pass": true,
+      "detail": {
+        "headerThOffsetTop": 0,
+        "stickyColOffsets": [
+          0,
+          64
+        ],
+        "bodyStickyLeftOffset": 0,
+        "scrollLeft": 300,
+        "scrollTop": 2200
+      }
+    },
+    {
+      "group": "急切筛选-最终条件",
+      "name": "狂点序列后控制器条件严格等于最后一次（chilled/pending）",
+      "pass": true,
+      "detail": {
+        "zone": "chilled",
+        "status": "pending",
+        "type": "all",
+        "q": ""
+      }
+    },
+    {
+      "group": "急切筛选-画面不串批",
+      "name": "挂载行全部属于最后温区 chilled",
+      "pass": true,
+      "detail": [
+        "chilled"
+      ]
+    },
+    {
+      "group": "急切筛选-选中批对应",
+      "name": "当前选中货批属于最后筛选 chilled",
+      "pass": true,
+      "detail": {
+        "selectedBatch": "PC2612-RC-000011",
+        "selectedZone": "chilled"
+      }
+    },
+    {
+      "group": "闸门序号守卫",
+      "name": "乱序旧回包被序号守卫丢弃、仅最新一代落地，且旧 controller 已 abort",
+      "pass": true,
+      "detail": {
+        "events": [
+          "drop:frozen-slow",
+          "apply:chilled-fast",
+          "drop:frozen-slow-late"
+        ],
+        "currentSeq": 2,
+        "oldAborted": true,
+        "newAborted": false
+      }
+    },
+    {
+      "group": "回车锁定严丝合缝",
+      "name": "回车跳转审批端携带的货批号 == 最后筛选下的选中行货批",
+      "pass": true,
+      "detail": {
+        "ledgerSelected": "PC2612-RC-000011",
+        "approvalBatch": "PC2612-RC-000011",
+        "approvalVersion": "1",
+        "ctxCanIssue": false
+      }
+    },
+    {
+      "group": "回车锁定版本",
+      "name": "审批端携带版本 == 当前台账版本",
+      "pass": true,
+      "detail": {
+        "apVersion": "1",
+        "ledgerVersion": 1
+      }
+    },
+    {
+      "group": "审批端上下文一致",
+      "name": "审批端载入的正是该货批且版本闸通过",
+      "pass": true,
+      "detail": {
+        "ctxBatch": "PC2612-RC-000011",
+        "versionPass": true
+      }
+    },
+    {
+      "group": "优化后台账",
+      "name": "台账页全程无未捕获 JS 错误",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "group": "堆涨测量环境",
+      "name": "Chromium 暴露 gc 且 performance.memory 可用",
+      "pass": true,
+      "detail": {
+        "hasExposeGC": true,
+        "heap0Bytes": 1274946
+      }
+    },
+    {
+      "group": "八趟温区回收",
+      "name": "8 趟温区来回 + 巡航后 JS 堆涨 ≤ 14MB",
+      "pass": true,
+      "detail": {
+        "growthMB": 0.66,
+        "heap0MB": 1.22,
+        "heap1MB": 1.88,
+        "cache": {
+          "contexts": 4,
+          "maxContexts": 6,
+          "windows": 11,
+          "rowsCached": 1133,
+          "maxRowsUpperBound": 8640,
+          "hits": 5,
+          "misses": 4,
+          "evictions": 0
+        },
+        "mountedRows": 24,
+        "domNodes": 652
+      }
+    },
+    {
+      "group": "缓存有界",
+      "name": "冷热池上下文数 ≤ 上限 6",
+      "pass": true,
+      "detail": {
+        "contexts": 4,
+        "maxContexts": 6,
+        "windows": 11,
+        "rowsCached": 1133,
+        "maxRowsUpperBound": 8640,
+        "hits": 5,
+        "misses": 4,
+        "evictions": 0
+      }
+    },
+    {
+      "group": "节点低位保持",
+      "name": "折腾后挂载数据行仍 ≤48",
+      "pass": true,
+      "detail": {
+        "mountedRows": 24
+      }
+    },
+    {
+      "group": "P90-键盘逐行",
+      "name": "Arrow 逐行 70 次 P90 < 22ms",
+      "pass": true,
+      "detail": {
+        "n": 70,
+        "p50": 1.9,
+        "p90": 2.2,
+        "p99": 3.5,
+        "max": 3.5,
+        "avg": 1.67
+      }
+    },
+    {
+      "group": "P90-跳行 第1轮",
+      "name": "行号跳转 40 次 P90 < 22ms",
+      "pass": true,
+      "detail": {
+        "n": 40,
+        "p50": 10,
+        "p90": 19,
+        "p99": 37.8,
+        "max": 37.8,
+        "avg": 12.33
+      }
+    },
+    {
+      "group": "P90-跳行 第2轮（稳定性）",
+      "name": "行号跳转 40 次 P90 < 22ms",
+      "pass": true,
+      "detail": {
+        "n": 40,
+        "p50": 9.8,
+        "p90": 18.5,
+        "p99": 25.3,
+        "max": 25.3,
+        "avg": 11.8
+      }
+    },
+    {
+      "group": "P90-切条件 第1轮",
+      "name": "高频温区/作业态切换 60 次 P90 < 22ms",
+      "pass": true,
+      "detail": {
+        "n": 60,
+        "p50": 1.2,
+        "p90": 1.6,
+        "p99": 22,
+        "max": 22,
+        "avg": 2.23
+      }
+    },
+    {
+      "group": "P90-切条件 第2轮（稳定性）",
+      "name": "高频温区/作业态切换 60 次 P90 < 22ms",
+      "pass": true,
+      "detail": {
+        "n": 60,
+        "p50": 1.3,
+        "p90": 1.5,
+        "p99": 18.2,
+        "max": 18.2,
+        "avg": 1.57
+      }
+    },
+    {
+      "group": "P90-切条件(对抗冷查询)",
+      "name": "48 个互异条件连续切换（缓存反复失效）P90 < 26ms 的压力上限",
+      "pass": true,
+      "detail": {
+        "n": 48,
+        "p50": 4.8,
+        "p90": 21.8,
+        "p99": 25.4,
+        "max": 25.4,
+        "avg": 11.23
+      }
+    },
+    {
+      "group": "既往票据准备",
+      "name": "为 PC-SCEN-OK-0002 创建 v1 生效票据",
+      "pass": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "group": "既往票据准备",
+      "name": "为 PC2612-RC-000026 创建 v1 生效票据",
+      "pass": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "group": "既往票据准备",
+      "name": "为 PC2612-CA-000022 创建 v1 生效票据",
+      "pass": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "group": "既往票据准备",
+      "name": "恰好 3 张既往票据入档",
+      "pass": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "group": "审批-台账换代",
+      "name": "追加160条流水后版本 v1→v2、总量 12004→12164",
+      "pass": true,
+      "detail": {
+        "appended": 160,
+        "version": 2,
+        "generationId": "LDG-20261211-v2",
+        "total": 12164
+      }
+    },
+    {
+      "group": "审批-台账换代",
+      "name": "健康检查反映新版本与新总量",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "time": "2026-12-11T03:30:41.461Z",
+        "version": 2,
+        "total": 12164
+      }
+    },
+    {
+      "group": "审批-晚到视图",
+      "name": "v1 视图审查上下文标记 versionFresh=false 且阻断项含 version",
+      "pass": true,
+      "detail": {
+        "versionPass": false,
+        "blockers": [
+          "version"
+        ]
+      }
+    },
+    {
+      "group": "审批-晚到视图拒收",
+      "name": "用旧版本 v1 签发被 409 STALE_LEDGER_VIEW 拒绝并告知当前版本",
+      "pass": true,
+      "detail": {
+        "status": 409,
+        "code": "STALE_LEDGER_VIEW"
+      }
+    },
+    {
+      "group": "审批-晚到视图拒收",
+      "name": "拒收未产生任何票据（仍为 3 张既往票）",
+      "pass": true,
+      "detail": {
+        "total": 3
+      }
+    },
+    {
+      "group": "审批-同批新单",
+      "name": "同一货批在台账 v2 下可另开新单 201",
+      "pass": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "group": "审批-新旧单并存",
+      "name": "O2 同批货在 v1 旧单之外凭 v2 台账另开新单，两单并存且旧单锁死",
+      "pass": true,
+      "detail": [
+        {
+          "id": "CK20261211033041B635",
+          "v": 2
+        },
+        {
+          "id": "CK20261211033041D54A",
+          "v": 1
+        }
+      ]
+    },
+    {
+      "group": "审批-检疫封库上下文",
+      "name": "Q 批检疫闸阻断、车位闸通过",
+      "pass": true,
+      "detail": {
+        "q": "检疫封存锁扣紧，该货批禁止出库",
+        "dock": "冷冻月台 02 余位 8/12，可装车"
+      }
+    },
+    {
+      "group": "审批-检疫封库拦截",
+      "name": "检疫锁扣紧时签发 409 QUARANTINE_LOCKED",
+      "pass": true,
+      "detail": {
+        "code": "QUARANTINE_LOCKED"
+      }
+    },
+    {
+      "group": "审批-检疫开关联动",
+      "name": "解除封存后检疫闸通过且整体可签发（车位仍富余）",
+      "pass": true,
+      "detail": {
+        "canIssue": true,
+        "blockers": []
+      }
+    },
+    {
+      "group": "审批-检疫开关复扣",
+      "name": "重新扣紧后签发再次被 QUARANTINE_LOCKED 挡掉",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "审批-车位用光上下文",
+      "name": "D 批所在冷冻月台01 余数 0，车位闸阻断、检疫闸通过",
+      "pass": true,
+      "detail": {
+        "id": "dock",
+        "label": "月台装车位余数",
+        "pass": false,
+        "dockId": "DK-FZ-A",
+        "dockName": "冷冻月台 01",
+        "areaId": "FZ-A",
+        "capacity": 10,
+        "occupied": 10,
+        "remaining": 0,
+        "detail": "冷冻月台 01 车位已用光（占用 10/10），禁止派车"
+      }
+    },
+    {
+      "group": "审批-车位用光拦截",
+      "name": "月台满位时签发 409 DOCK_FULL",
+      "pass": true,
+      "detail": {
+        "code": "DOCK_FULL"
+      }
+    },
+    {
+      "group": "审批-邻区车位也用光",
+      "name": "FZ-B 基准占用设为满容量后 O1 被 DOCK_FULL 拦截",
+      "pass": true,
+      "detail": {
+        "remaining": 0,
+        "code": "DOCK_FULL"
+      }
+    },
+    {
+      "group": "审批-邻区敞开放行",
+      "name": "恢复余位后相邻 FZ-B 的 O1 签发 201，月台余数 8→7 入账",
+      "pass": true,
+      "detail": {
+        "versionPass": true,
+        "quarantineLockedBefore": false,
+        "dockCapacity": 12,
+        "dockOccupiedBefore": 4,
+        "dockRemainingBefore": 8,
+        "dockRemainingAfter": 7
+      }
+    },
+    {
+      "group": "审批-防重复签发",
+      "name": "同批同版本已有生效单时再次签发 409 ORDER_ALREADY_EFFECTIVE",
+      "pass": true,
+      "detail": {
+        "code": "ORDER_ALREADY_EFFECTIVE"
+      }
+    },
+    {
+      "group": "票据锁死",
+      "name": "既往 3 张票据 PUT/PATCH/DELETE 全 405，且 GET 内容与签发时逐字段一致",
+      "pass": true,
+      "detail": [
+        {
+          "method": "PUT",
+          "status": 405
+        },
+        {
+          "method": "PATCH",
+          "status": 405
+        },
+        {
+          "method": "DELETE",
+          "status": 405
+        },
+        {
+          "method": "PUT",
+          "status": 405
+        },
+        {
+          "method": "PATCH",
+          "status": 405
+        },
+        {
+          "method": "DELETE",
+          "status": 405
+        },
+        {
+          "method": "PUT",
+          "status": 405
+        },
+        {
+          "method": "PATCH",
+          "status": 405
+        },
+        {
+          "method": "DELETE",
+          "status": 405
+        }
+      ]
+    },
+    {
+      "group": "票据只追加",
+      "name": "orders.jsonl 以原 3 行日志为字节前缀，旧行逐行保留、哈希不变",
+      "pass": true,
+      "detail": {
+        "priorHash": "4995f56e445393d42ecacb54e41eb635872d98fff83dc5ffa1e4ffcb8b06c82f",
+        "hashAfterPrefix": "4995f56e445393d42ecacb54e41eb635872d98fff83dc5ffa1e4ffcb8b06c82f",
+        "prefixIntact": true,
+        "linesIntact": true
+      }
+    },
+    {
+      "group": "审批流程计数",
+      "name": "API 查证结束时共 5 张票据（3 既往 + O2-v2 新单 + O1）",
+      "pass": true,
+      "detail": {
+        "total": 5
+      }
+    },
+    {
+      "group": "审批UI-晚到视图",
+      "name": "UI 显示“晚到视图拒收”横幅且签发按钮禁用",
+      "pass": true,
+      "detail": {
+        "staleBanner": "⚠ 晚到视图拒收：视图基于 v1，当前台账已换代至 v2，晚到视图必须拒收。请重新载入最新台账后再签发，旧视图的回车锁定不作数。 载入最新 v2",
+        "staleDisabled": true
+      }
+    },
+    {
+      "group": "审批UI-禁用不发单",
+      "name": "禁用态点击签发不产生票据",
+      "pass": true,
+      "detail": {
+        "ordersBeforeUi": 5,
+        "ordersAfterStaleClick": 5
+      }
+    },
+    {
+      "group": "审批UI-检疫封库",
+      "name": "检疫闸卡片为 block 态、签发按钮禁用",
+      "pass": true,
+      "detail": {
+        "qCard": "check-card block",
+        "qBtnDisabled": true
+      }
+    },
+    {
+      "group": "审批UI-车位用光",
+      "name": "车位闸卡片 block 且文案含“车位已用光”",
+      "pass": true,
+      "detail": {
+        "dCard": "check-card block",
+        "dDetail": "冷冻月台 01 车位已用光（占用 10/10），禁止派车"
+      }
+    },
+    {
+      "group": "审批UI-候选货批",
+      "name": "找到未签发过的富余月台候选批用于 UI 签发",
+      "pass": true,
+      "detail": {
+        "batch": "PC2612-RC-000029",
+        "dock": "DK-RC-A"
+      }
+    },
+    {
+      "group": "审批UI-签发成功",
+      "name": "点击签发后出现成功回执，票据落库且货批/版本一致",
+      "pass": true,
+      "detail": {
+        "receiptId": "CK20261211033042CAA3",
+        "uiBatch": "PC2612-RC-000029"
+      }
+    },
+    {
+      "group": "审批UI-票据列表",
+      "name": "审批端票据表展示全部 6 张票据",
+      "pass": true,
+      "detail": {
+        "rowCount": 6
+      }
+    },
+    {
+      "group": "审批端UI",
+      "name": "审批端全程无未捕获 JS 错误",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "measurements": {
+    "generator": {
+      "ok": true,
+      "seed": 20261211,
+      "version": 1,
+      "generationId": "LDG-20261211-v1",
+      "rows": 12004,
+      "baseRows": 12000,
+      "scenarioRows": 4,
+      "buildMs": 22,
+      "byZone": {
+        "chilled": 4086,
+        "ca": 3311,
+        "frozen": 4607
+      },
+      "byStatus": {
+        "done": 7178,
+        "pending": 2816,
+        "running": 1507,
+        "held": 503
+      },
+      "quarantineLocked": 152,
+      "scenarioBatches": {
+        "quarantine": "PC-SCEN-Q-0001",
+        "dockFull": "PC-SCEN-DK-0001",
+        "openAdjacent": "PC-SCEN-OK-0001",
+        "openChilled": "PC-SCEN-OK-0002"
+      }
+    },
+    "legacyOcclusion": {
+      "index": 30,
+      "batch": "OLD2612-FZ-00031",
+      "rowTop": 67.59,
+      "rowBottom": 107.59,
+      "headerBottom": 107.59,
+      "boxTop": 66.59,
+      "occludedPx": 40,
+      "occluded": true,
+      "scrollTop": 1240,
+      "mountedRows": 10000,
+      "buildMs": 51.6
+    },
+    "legacyRace": {
+      "lockedBatch": "OLD-A-BATCH-0001",
+      "renderedFilter": "A",
+      "activeFilter": "B",
+      "crossBatch": true,
+      "reproduced": true
+    },
+    "homeColdStart": {
+      "appTransferBytes": 28064,
+      "appTransferKiB": 27.41,
+      "apiTransferBytes": 1771,
+      "files": [
+        {
+          "file": "styles.css",
+          "transferKB": 19.4
+        },
+        {
+          "file": "home.js",
+          "transferKB": 3.05
+        },
+        {
+          "file": "api.js",
+          "transferKB": 1.62
+        }
+      ],
+      "virtualTablePrefetched": false
+    },
+    "virtualChunk": {
+      "transferSize": 12509,
+      "encodedBodySize": 12209
+    },
+    "ledgerInitial": {
+      "total": 4607,
+      "filter": {
+        "zone": "frozen",
+        "status": "all",
+        "type": "all",
+        "q": ""
+      },
+      "mountedRows": 24
+    },
+    "domNodesInitial": 652,
+    "keyboardSweep": {
+      "samples": 57,
+      "violations": 0,
+      "minClearancePx": 0,
+      "violationDetail": []
+    },
+    "freeze": {
+      "headerThOffsetTop": 0,
+      "stickyColOffsets": [
+        0,
+        64
+      ],
+      "bodyStickyLeftOffset": 0,
+      "scrollLeft": 300,
+      "scrollTop": 2200
+    },
+    "rapidRace": {
+      "finalFilter": {
+        "zone": "chilled",
+        "status": "pending",
+        "type": "all",
+        "q": ""
+      },
+      "mountedZones": [
+        "chilled"
+      ],
+      "selectedBatch": "PC2612-RC-000011",
+      "gateSeq": 6
+    },
+    "gateProbe": {
+      "events": [
+        "drop:frozen-slow",
+        "apply:chilled-fast",
+        "drop:frozen-slow-late"
+      ],
+      "currentSeq": 2,
+      "oldAborted": true,
+      "newAborted": false
+    },
+    "enterLock": {
+      "ledgerSelected": "PC2612-RC-000011",
+      "approvalBatch": "PC2612-RC-000011",
+      "approvalVersion": "1",
+      "ctxCanIssue": false
+    },
+    "heap": {
+      "hasExposeGC": true,
+      "heap0Bytes": 1274946,
+      "heap1Bytes": 1969247,
+      "growthMB": 0.66,
+      "after": {
+        "cache": {
+          "contexts": 4,
+          "maxContexts": 6,
+          "windows": 11,
+          "rowsCached": 1133,
+          "maxRowsUpperBound": 8640,
+          "hits": 5,
+          "misses": 4,
+          "evictions": 0
+        },
+        "mountedRows": 24,
+        "domNodes": 652
+      }
+    },
+    "p90Arrow": {
+      "n": 70,
+      "p50": 1.9,
+      "p90": 2.2,
+      "p99": 3.5,
+      "max": 3.5,
+      "avg": 1.67
+    },
+    "p90JumpRounds": [
+      {
+        "n": 40,
+        "p50": 10,
+        "p90": 19,
+        "p99": 37.8,
+        "max": 37.8,
+        "avg": 12.33
+      },
+      {
+        "n": 40,
+        "p50": 9.8,
+        "p90": 18.5,
+        "p99": 25.3,
+        "max": 25.3,
+        "avg": 11.8
+      }
+    ],
+    "p90FilterRounds": [
+      {
+        "n": 60,
+        "p50": 1.2,
+        "p90": 1.6,
+        "p99": 22,
+        "max": 22,
+        "avg": 2.23
+      },
+      {
+        "n": 60,
+        "p50": 1.3,
+        "p90": 1.5,
+        "p99": 18.2,
+        "max": 18.2,
+        "avg": 1.57
+      }
+    ],
+    "p90FilterAdversarial": {
+      "n": 48,
+      "p50": 4.8,
+      "p90": 21.8,
+      "p99": 25.4,
+      "max": 25.4,
+      "avg": 11.23
+    },
+    "approval": {
+      "priorOrderIds": [
+        "CK20261211033041D54A",
+        "CK20261211033041E336",
+        "CK20261211033041ED87"
+      ],
+      "priorLogLines": 3,
+      "priorHash": "4995f56e445393d42ecacb54e41eb635872d98fff83dc5ffa1e4ffcb8b06c82f",
+      "ordersAtApiCheckpoint": 5,
+      "finalOrderIds": [
+        "CK20261211033041E05E",
+        "CK20261211033041B635",
+        "CK20261211033041ED87",
+        "CK20261211033041E336",
+        "CK20261211033041D54A"
+      ],
+      "uiReceiptId": "CK20261211033042CAA3",
+      "finalTotalOrders": 6
+    }
+  },
+  "summary": {
+    "total": 70,
+    "pass": 70,
+    "fail": 0
+  },
+  "finishedAt": "2026-12-11T03:30:43.161Z",
+  "browserVersion": "130.0.6723.31"
+}

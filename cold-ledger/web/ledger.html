@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>冷链台账 · 多温区明细巡航</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="ledger-page">
+  <header class="topbar">
+    <div class="brand"><span class="snow">❄</span>冷链台账巡航台</div>
+    <nav class="topnav">
+      <a href="./index.html">温区总览</a>
+      <a href="./ledger.html" class="active">台账明细</a>
+      <a href="./approval.html">出库审批端</a>
+      <a href="./legacy-repro.html">老毛病复演台</a>
+    </nav>
+    <div class="spacer"></div>
+    <button id="refresh-btn" class="btn btn-ghost" type="button" title="清空缓存并按当前条件重新拉取最新台账版本">↻ 刷新台账版本</button>
+    <div class="version-chip" id="version-chip">台账版本读取中…</div>
+  </header>
+
+  <section class="filterbar" aria-label="筛查条件">
+    <div class="zone-tabs" id="zone-tabs" role="group" aria-label="温区快切">
+      <button class="zone-tab" type="button" data-zone="all" aria-pressed="true"><span class="zd"></span>全部温区</button>
+      <button class="zone-tab" type="button" data-zone="frozen" aria-pressed="false"><span class="zd"></span>冷冻区</button>
+      <button class="zone-tab" type="button" data-zone="chilled" aria-pressed="false"><span class="zd"></span>冷藏区</button>
+      <button class="zone-tab" type="button" data-zone="ca" aria-pressed="false"><span class="zd"></span>气调区</button>
+    </div>
+
+    <div class="seg" id="status-seg" role="group" aria-label="作业态快切">
+      <button type="button" data-status="all" aria-pressed="true">全部作业态</button>
+      <button type="button" data-status="pending" aria-pressed="false">待作业</button>
+      <button type="button" data-status="running" aria-pressed="false">作业中</button>
+      <button type="button" data-status="done" aria-pressed="false">已完成</button>
+      <button type="button" data-status="held" aria-pressed="false">异常</button>
+    </div>
+
+    <div class="search-box">
+      <div class="field">
+        <span class="muted">🔍</span>
+        <input id="q-input" type="search" placeholder="货批号 / 品名 / 供应商 / 库区" maxlength="40" autocomplete="off" aria-label="关键词筛选">
+        <button class="clear-btn" id="q-clear" type="button" aria-label="清空关键词">×</button>
+      </div>
+    </div>
+
+    <div class="jump-box">
+      <label for="jump-input">跳行</label>
+      <input id="jump-input" type="number" min="1" step="1" placeholder="行号" aria-label="跳转到指定行号">
+      <button class="btn" id="jump-btn" type="button">跳转</button>
+    </div>
+  </section>
+
+  <main class="table-shell">
+    <div id="table-mount"></div>
+    <div class="table-loading" id="table-loading" hidden>查询中…</div>
+  </main>
+
+  <footer class="statusbar">
+    <span id="sb-total">共 – 条批次明细</span>
+    <span id="sb-selected">未选中</span>
+    <span id="sb-cache">冷热池初始化中…</span>
+    <span class="spacer"></span>
+    <span class="hint">↑↓ 逐行 · PgUp/PgDn 翻屏 · Home/End 首尾 · 0/1/2/3 切温区 · ←→ 横移 · <b>Enter 签发出库</b></span>
+  </footer>
+
+  <script type="module" src="./js/ledger.js"></script>
+</body>
+</html>
